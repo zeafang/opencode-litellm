@@ -1,0 +1,26 @@
+# 安装产物
+node_modules/
+
+# 本机密钥/配置（绝不提交）
+env.ps1
+.env
+*.env
+secrets*
+*.key
+*.pem
+
+# 生成物
+opencode.json
+opencode.json.bak-*
+
+# 运行产物
+*.log
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store

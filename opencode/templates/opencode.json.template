@@ -1,0 +1,37 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": ["{{CONFIG_DIR}}/node_modules/superpowers"],
+  "provider": {
+    "local-gateway": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Local LiteLLM Gateway",
+      "options": {
+        "baseURL": "http://127.0.0.1:4000/v1",
+        "apiKey": "{{LITELLM_MASTER_KEY}}"
+      },
+      "models": {
+        "code-fast": {
+          "name": "Code Fast (Company DeepSeek)",
+          "attachment": true,
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          }
+        }
+      }
+    }
+  },
+  "model": "local-gateway/code-fast",
+  "mcp": {
+    "google-workspace": {
+      "type": "local",
+      "command": ["uvx", "workspace-mcp", "--single-user", "--tool-tier", "complete"],
+      "enabled": true,
+      "environment": {
+        "BROWSER": "{{GOOGLE_BROWSER}}",
+        "GOOGLE_OAUTH_CLIENT_ID": "{{GOOGLE_OAUTH_CLIENT_ID}}",
+        "GOOGLE_OAUTH_CLIENT_SECRET": "{{GOOGLE_OAUTH_CLIENT_SECRET}}"
+      }
+    }
+  }
+}
